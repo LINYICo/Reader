@@ -33,12 +33,11 @@ flowchart TB
   Completion --> Native[Publisher DOM and reading position]
 ```
 
-See [development](DEVELOPMENT.md#architecture) for recovery contracts and module responsibilities.
+See [development](DEVELOPMENT.md#architecture) for recovery and observation details.
 
 ## Project structure
 
 ```text
-├── .github/     Continuous integration
 ├── extension/   Installable Safari extension
 ├── src/         Protected browser runtime
 ├── tests/       Runtime and artifact tests
@@ -52,15 +51,12 @@ See [development](DEVELOPMENT.md#architecture) for recovery contracts and module
 
 ## Installation
 
-Download `Reader.zip` and extract `Reader/extension/`, or build from source:
+1. Download [Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip) and unzip it. The extension folder is `Reader/extension/`.
+2. In **Safari > Settings > Advanced**, enable **Show features for web developers** if the **Developer** tab is hidden.
+3. In **Developer**, choose **Add Temporary Extension…** and select `Reader/extension/`. Complete Safari's unsigned-extension prompt if it appears.
+4. In **Extensions**, enable Reader and grant access to `cn.wsj.com` and `www.wsj.com`. Reopen the article after granting access.
 
-```sh
-bun install --no-save
-bun run deps:latest
-bun run build
-```
-
-In Safari's Developer settings, allow unsigned extensions when required and choose **Add Temporary Extension…**. Select the extracted `Reader/extension/` or the locally built `extension/`, enable Reader, and grant access to `cn.wsj.com` and the required `www.wsj.com` native-client host. Temporary extensions may need reloading after Safari restarts. See [Apple's installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
+Safari removes temporary extensions after 24 hours or when you quit. Repeat the installation when needed. See [Apple's installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
 
 ## Usage
 
@@ -87,7 +83,7 @@ If diagnostics are missing, check installation, permissions, build ID, and a fre
 
 ## Development
 
-Run `bun run check` after changes. Follow [development](DEVELOPMENT.md) for architecture, testing, CI, release procedures, and validation limits.
+Follow the [development setup](DEVELOPMENT.md#setup) to build from source, then select the repository's `extension/` folder in Safari. Run `bun run check` locally after changes.
 
 ## License
 

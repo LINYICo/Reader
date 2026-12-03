@@ -4,7 +4,7 @@ Reader's original source is licensed under [MIT](LICENSE).
 
 ## Icons
 
-Seven PNG icons were copied from Tangelo with the owner's authorization. Tangelo identifies them as renders of Apple's SF Symbols `flame.fill`. Retain their third-party attribution.
+The seven PNG icons render `flame.fill` from Apple's [SF Symbols](https://developer.apple.com/sf-symbols/).
 
 ## Development tools
 

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+## 1.0.2 - 2026-12-03
+
+### Improvements
+
+- Add a direct download and step-by-step Safari installation instructions.
+- Distinguish local verification from online dependency version checks and clarify icon attribution.
+
+### Removed
+
+- Remove the GitHub Actions workflow and run development and release checks locally.
+- Remove duplicate unsupported-site test cases while retaining site-scope coverage.
+
 ## 1.0.1 - 2026-12-03
 
 ### Improvements

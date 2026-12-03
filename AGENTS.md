@@ -12,8 +12,8 @@ Reader injects only on `https://cn.wsj.com/*`. Retain the narrowly scoped `https
 
 - Use stable Bun, Rolldown, TypeScript, Oxlint, and Oxfmt. Declare direct development dependencies as `latest` and do not commit lockfiles.
 - Keep the browser bundle free of third-party packages. Do not add code comments or inline quality-rule suppressions.
-- Run dependency, type, lint, formatting, regression, and generated-artifact checks before publishing.
-- Keep CI read-only and verify committed artifacts without rewriting them. Record actual toolchain versions, build ID, and verification results in [DEVELOPMENT.md](DEVELOPMENT.md).
+- Run dependency, type, lint, formatting, regression, and generated-artifact checks locally before publishing. Verify the release artifacts without rewriting them.
+- Record actual toolchain versions, build ID, and verification results in [DEVELOPMENT.md](DEVELOPMENT.md).
 - Never store credentials, cookies, tokens, private article text, or unrelated page data. Use synthetic fixtures and preserve browser state.
 
 ## Documentation and releases

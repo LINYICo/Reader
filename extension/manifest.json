@@ -1,7 +1,7 @@
 {
   "manifest_version": 3,
   "name": "Reader",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Conservative inline article completion for Safari.",
   "permissions": ["declarativeNetRequestWithHostAccess"],
   "host_permissions": ["https://cn.wsj.com/*", "https://www.wsj.com/*"],

@@ -33,8 +33,6 @@ test("only WSJ Chinese is a supported production website", () => {
     );
   }
   for (const href of [
-    "https://www.bloomberg.com/news/articles/example",
-    "https://www.bloomberg.com/",
     "https://www.wsj.com/articles/example",
     "https://cn.wsj.com.example.test/articles/example",
     "https://unsupported.example/articles/example",
