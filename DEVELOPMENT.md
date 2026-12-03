@@ -86,4 +86,12 @@ The [v1.0.0 release](https://github.com/LINYICo/Reader/releases/tag/v1.0.0) pass
 - fast-check: `4.11.0`.
 - Type declarations: Bun `1.4.5`, Node `26.6.11`, jsdom `30.0.0`.
 
-The [Linux verification](https://github.com/LINYICo/Reader/actions/runs/47078149259) of the compiler migration passed all 71 tests, with zero lint warnings or errors and the same build ID. It used official TypeScript `7.0.2` and tsgolint `7.0.2009`. The [macOS CI run](https://github.com/LINYICo/Reader/actions/runs/47078288393) also passed all 71 tests with the same build ID, TypeScript `7.0.2`, and tsgolint `7.0.2009`. Installed Safari validation remains deferred by the owner; automated tests do not establish live recovery under current WSJ responses.
+The [Linux verification](https://github.com/LINYICo/Reader/actions/runs/47078149259) of the compiler migration passed all 71 tests, with zero lint warnings or errors and the same build ID. It used official TypeScript `7.0.2` and tsgolint `7.0.2009`. The [macOS CI run](https://github.com/LINYICo/Reader/actions/runs/47078288393) also passed all 71 tests with the same build ID, TypeScript `7.0.2`, and tsgolint `7.0.2009`.
+
+### v1.0.1
+
+Build `0823bb1b675e5b2194241c61e0d2ee65dadd3e5abef5bed57a38b442ec327bec` passed dependency, build, type, lint, formatting, and artifact checks on macOS `27.2.1`. All 71 automated tests passed with Bun `1.4.5`, TypeScript `7.0.2`, Rolldown `1.4.0`, Oxlint `1.96.0`, tsgolint `7.0.2009`, and Oxfmt `0.81.0`. Safari `27.2` passed 18 synthetic browser cases, four page-cache cases, and three synthetic performance workloads.
+
+Safari reported the expected build ID on the WSJ Chinese homepage and three article routes. The homepage was outside article scope. The article samples reported preview-only data or unverified identity and showed no Reader additions. In one sample, the canonical URL path differed from the loaded route. Returning to the preview article through Safari's page cache restored the 750 px scroll position and retained the same article, image, and control nodes. The preview diagnosis and element counts stayed stable through refresh and a 32-second observation. A loopback control page showed no Reader diagnostics or owned elements.
+
+The owner manually verified that the installed extension restored missing text on an eligible WSJ Chinese article. Request summaries confirmed successful native-client requests. Applied header values and long-session resource use still require direct verification.

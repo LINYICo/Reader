@@ -9,7 +9,7 @@ interface PackageMetadata {
 }
 
 const stable =
-  /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\+[\w.-]+)?$/u;
+  /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\+[0-9A-Za-z-]+(?:\.[0-9A-Za-z-]+)*)?$/u;
 export function isAllowedVersion(version: string): boolean {
   return stable.test(version);
 }

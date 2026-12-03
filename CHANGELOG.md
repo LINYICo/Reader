@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+## 1.0.1 - 2026-12-03
+
 ### Improvements
 
 - Adopt the official native TypeScript compiler and retain type-aware Oxlint checks using tsgolint.
@@ -14,6 +16,7 @@
 ### Fixes
 
 - Reject unexpected working-tree changes in CI and exclude local release archives and Safari metadata from version control.
+- Reject malformed Semantic Versioning build metadata during dependency checks.
 
 ## 1.0.0 - 2026-12-03
 

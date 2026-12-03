@@ -747,7 +747,7 @@
 	}
 	const runtime = globalThis.browser?.runtime;
 	const extensionId = runtime?.id;
-	createSession(window, "9ca941553658149b7f4acd2098ae6105ab2f5b12e903b6874f4c070286e8a81c", void 0, typeof extensionId === "string" ? () => runtime?.id === extensionId : void 0).start();
+	createSession(window, "0823bb1b675e5b2194241c61e0d2ee65dadd3e5abef5bed57a38b442ec327bec", void 0, typeof extensionId === "string" ? () => runtime?.id === extensionId : void 0).start();
 })();
 
 //# sourceMappingURL=content.js.map
