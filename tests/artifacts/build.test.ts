@@ -5,13 +5,9 @@ import * as fs from "node:fs/promises";
 import { verifyExtension } from "../../tools/build.ts";
 
 test("checked-in runtime is reproducible and contains only project source", async () => {
-  const { outputs, buildId } = await verifyExtension();
+  const { buildId } = await verifyExtension();
   assert.match(buildId, /^[a-f0-9]{64}$/u);
-  for (const output of outputs)
-    assert.deepEqual(
-      Buffer.from(output.contents),
-      await fs.readFile(output.path),
-    );
+  console.log(`Verified build: ${buildId}`);
   const content = await fs.readFile("extension/content.js", "utf8");
   assert.ok(!content.includes("node_modules/"));
   const map: unknown = JSON.parse(
@@ -33,7 +29,11 @@ test("published tree excludes local artifacts and retains MIT attribution", asyn
       "bun.lockb",
       "pnpm-lock.yaml",
       "package-lock.json",
+      "npm-shrinkwrap.json",
       "yarn.lock",
+      "Reader.zip",
+      ".DS_Store",
+      "extension/_metadata",
     ],
     { stdout: "pipe", stderr: "pipe" },
   );

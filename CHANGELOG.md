@@ -7,6 +7,14 @@
 - Adopt the official native TypeScript compiler and retain type-aware Oxlint checks using tsgolint.
 - Package the extension in `Reader.zip` under `Reader/extension/`.
 
+### Optimizations
+
+- Verify committed artifacts without redundant CI builds or duplicate dependency metadata reads.
+
+### Fixes
+
+- Reject unexpected working-tree changes in CI and exclude local release archives and Safari metadata from version control.
+
 ## 1.0.0 - 2026-12-03
 
 ### Features

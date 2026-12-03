@@ -13,7 +13,7 @@ Reader injects only on `https://cn.wsj.com/*`. Retain the narrowly scoped `https
 - Use stable Bun, Rolldown, TypeScript, Oxlint, and Oxfmt. Declare direct development dependencies as `latest` and do not commit lockfiles.
 - Keep the browser bundle free of third-party packages. Do not add code comments or inline quality-rule suppressions.
 - Run dependency, type, lint, formatting, regression, and generated-artifact checks before publishing.
-- Keep CI read-only. Record actual toolchain versions, build ID, and verification results in [DEVELOPMENT.md](DEVELOPMENT.md).
+- Keep CI read-only and verify committed artifacts without rewriting them. Record actual toolchain versions, build ID, and verification results in [DEVELOPMENT.md](DEVELOPMENT.md).
 - Never store credentials, cookies, tokens, private article text, or unrelated page data. Use synthetic fixtures and preserve browser state.
 
 ## Documentation and releases
@@ -22,4 +22,4 @@ Preserve [WRITING.md](WRITING.md) byte for byte. Keep documentation at the repos
 
 Publish Linear project updates only for new verified releases. Use the corresponding Changelog entry without separate progress or review updates.
 
-Work on `main` in the active repository. Obtain explicit owner authorization before changing versions, publishing, rewriting history, or deleting releases. Preserve license and asset attribution. Package the extension as `Reader.zip` with `Reader/extension/` inside.
+Work on `main` in the active repository. Obtain explicit owner authorization before changing versions, publishing, rewriting history, or deleting releases. Preserve license and asset attribution. Package only the tagged extension as `Reader.zip` with `Reader/extension/` inside.

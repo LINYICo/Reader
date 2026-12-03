@@ -19,7 +19,7 @@ test("Safari browser harness exposes only frozen local fixtures and exact runtim
     await sheet.text(),
     await fs.readFile("extension/wsj.css", "utf8"),
   );
-  assert.equal((await fetch(new URL("/bloomberg.css", url))).status, 404);
+  assert.equal((await fetch(new URL("/unlisted.css", url))).status, 404);
   assert.equal(
     (await fetch(new URL("/wsj-consent-fixture.css", url))).status,
     200,

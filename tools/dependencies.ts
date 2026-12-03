@@ -35,28 +35,27 @@ async function checkDependencies(checkLatest: boolean) {
   assert.equal(metadata.devDependencies.typescript, "latest");
   assert.equal(metadata.devDependencies["oxlint-tsgolint"], "latest");
   const modules = path.join(root, "node_modules");
+  const visited = new Map<string, PackageMetadata>();
   const direct: PackageMetadata[] = [];
   for (const [name, specifier] of Object.entries(metadata.devDependencies)) {
     assert.equal(specifier, "latest", `Use latest for ${name}.`);
-    const manifest = await readManifest(path.join(modules, name));
+    const manifest = await checkPackage(path.join(modules, name));
     assert.equal(manifest.name, name);
     direct.push(manifest);
   }
-  const visited = new Set<string>();
-  for (const name of Object.keys(metadata.devDependencies)) {
-    const directory = path.join(modules, name);
-    await checkPackage(directory);
-  }
-  async function checkPackage(directory: string): Promise<void> {
+
+  async function checkPackage(directory: string): Promise<PackageMetadata> {
     const resolved = await realpath(directory);
-    if (visited.has(resolved)) return;
-    visited.add(resolved);
+    const cached = visited.get(resolved);
+    if (cached) return cached;
     const manifest = await readManifest(resolved);
     assert.ok(
       isAllowedVersion(manifest.version),
       `Unsupported dependency ${manifest.name}@${manifest.version}.`,
     );
+    visited.set(resolved, manifest);
     await checkModules(path.join(resolved, "node_modules"));
+    return manifest;
   }
 
   async function checkModules(directory: string): Promise<void> {

@@ -6,3 +6,5 @@ bun.lock
 bun.lockb
 .env
 .env.*
+Reader.zip
+extension/_metadata/
