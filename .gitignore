@@ -1,0 +1,8 @@
+node_modules/
+.build/
+.DS_Store
+bun-debug.log*
+bun.lock
+bun.lockb
+.env
+.env.*

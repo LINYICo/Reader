@@ -1,0 +1,11 @@
+{
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "src/**",
+    "extension/content.js",
+    "extension/content.js.map",
+    ".build/**",
+    "WRITING.md"
+  ]
+}

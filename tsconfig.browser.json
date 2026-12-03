@@ -1,0 +1,10 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": { "types": [] },
+  "include": [
+    "src/**/*.ts",
+    "tools/browser-suite.ts",
+    "tools/performance.ts",
+    "tools/lifecycle.ts"
+  ]
+}

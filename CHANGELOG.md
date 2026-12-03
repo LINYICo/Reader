@@ -1,0 +1,25 @@
+# Changelog
+
+## Unreleased
+
+## 1.0.0 - 2026-12-03
+
+### Features
+
+- Complete eligible WSJ Chinese articles from verified structured text in the current document.
+- Preserve native article elements, controls, and reading position during completion and rollback.
+- Restore scrolling when hidden WSJ consent containers leave the document locked.
+
+### Improvements
+
+- Use a standalone Safari Web Extension with narrowly scoped host permissions and no third-party runtime packages.
+- Protect every runtime source file and static request rule with exact-byte regression checks.
+- Use Bun, Rolldown, tsrs, and Oxc for development and build verification.
+
+### Optimizations
+
+- Streamline continuous integration while retaining independent generated-artifact checks.
+
+### Fixes
+
+- Retry transient dependency-registry failures without relaxing version requirements.

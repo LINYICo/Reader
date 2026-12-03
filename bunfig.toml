@@ -1,0 +1,15 @@
+env = false
+
+[install]
+auto = "disable"
+prefer = "latest"
+linker = "hoisted"
+
+[install.cache]
+disableManifest = true
+
+[install.lockfile]
+save = false
+
+[run]
+bun = true

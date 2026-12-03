@@ -1,0 +1,9 @@
+html.sp-message-open[data-reader-wsj-scroll] {
+  height: auto !important;
+  width: auto !important;
+
+  > body {
+    position: static !important;
+    overflow: visible !important;
+  }
+}
