@@ -10,7 +10,7 @@ Reader injects only on `https://cn.wsj.com/*`. Retain the narrowly scoped `https
 
 ## Development
 
-- Use stable Bun, Rolldown, tsrs, Oxlint, and Oxfmt. Declare direct development dependencies as `latest` and do not commit lockfiles.
+- Use stable Bun, Rolldown, TypeScript, Oxlint, and Oxfmt. Declare direct development dependencies as `latest` and do not commit lockfiles.
 - Keep the browser bundle free of third-party packages. Do not add code comments or inline quality-rule suppressions.
 - Run dependency, type, lint, formatting, regression, and generated-artifact checks before publishing.
 - Keep CI read-only. Record actual toolchain versions, build ID, and verification results in [DEVELOPMENT.md](DEVELOPMENT.md).
@@ -18,8 +18,8 @@ Reader injects only on `https://cn.wsj.com/*`. Retain the narrowly scoped `https
 
 ## Documentation and releases
 
-Preserve [WRITING.md](WRITING.md) byte for byte. Keep documentation at the repository root. Maintain [CHANGELOG.md](CHANGELOG.md) as the release record and synchronize GitHub and Linear documentation.
+Preserve [WRITING.md](WRITING.md) byte for byte. Keep documentation at the repository root. Maintain [CHANGELOG.md](CHANGELOG.md) as the release record and synchronize GitHub and Linear documentation. Keep exactly one top-level Linear document for each root-level project document and license.
 
 Publish Linear project updates only for new verified releases. Use the corresponding Changelog entry without separate progress or review updates.
 
-Work on `main` in the active repository. Obtain explicit owner authorization before changing versions, publishing, rewriting history, or deleting releases. Preserve license and asset attribution.
+Work on `main` in the active repository. Obtain explicit owner authorization before changing versions, publishing, rewriting history, or deleting releases. Preserve license and asset attribution. Package the extension as `Reader.zip` with `Reader/extension/` inside.

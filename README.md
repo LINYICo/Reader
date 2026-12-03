@@ -11,13 +11,13 @@ Reader is a Safari Web Extension for [WSJ Chinese](https://cn.wsj.com/). It comp
 
 ## Tech stack
 
-| Category    | Technology     | Details                             |
-| ----------- | -------------- | ----------------------------------- |
-| Platform    | Safari, WebKit | Safari Web Extension                |
-| Language    | TypeScript     | Strict browser and tooling code     |
-| Development | Bun            | Dependencies, scripts, and tests    |
-| Bundling    | Rolldown       | Standalone content script           |
-| Code checks | tsrs, Oxc      | Type checking, lint, and formatting |
+| Category    | Technology      | Details                             |
+| ----------- | --------------- | ----------------------------------- |
+| Platform    | Safari, WebKit  | Safari Web Extension                |
+| Language    | TypeScript      | Strict browser and tooling code     |
+| Development | Bun             | Dependencies, scripts, and tests    |
+| Bundling    | Rolldown        | Standalone content script           |
+| Code checks | TypeScript, Oxc | Type checking, lint, and formatting |
 
 ## Architecture
 
@@ -52,7 +52,7 @@ See [development](DEVELOPMENT.md#architecture) for recovery contracts and module
 
 ## Installation
 
-Download the release asset, or build from source:
+Download `Reader.zip` and extract `Reader/extension/`, or build from source:
 
 ```sh
 bun install --no-save
@@ -60,7 +60,7 @@ bun run deps:latest
 bun run build
 ```
 
-In Safari's Developer settings, allow unsigned extensions when required and choose **Add Temporary Extension…**. Select `extension/`, enable Reader, and grant access to `cn.wsj.com` and the required `www.wsj.com` native-client host. Temporary extensions may need reloading after Safari restarts. See [Apple's installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
+In Safari's Developer settings, allow unsigned extensions when required and choose **Add Temporary Extension…**. Select the extracted `Reader/extension/` or the locally built `extension/`, enable Reader, and grant access to `cn.wsj.com` and the required `www.wsj.com` native-client host. Temporary extensions may need reloading after Safari restarts. See [Apple's installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
 
 ## Usage
 

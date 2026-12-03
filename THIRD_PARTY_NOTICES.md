@@ -8,7 +8,7 @@ Seven PNG icons were copied from Tangelo with the owner's authorization. Tangelo
 
 ## Development tools
 
-Bun, Rolldown, tsrs, Oxlint, Oxfmt, jsdom, fast-check, and their type declarations are development and testing dependencies. Their licenses accompany the installed packages. The browser bundle contains no third-party runtime package.
+Bun, Rolldown, TypeScript, Oxlint, tsgolint, Oxfmt, jsdom, fast-check, and their type declarations are development and testing dependencies. Their licenses accompany the installed packages. The browser bundle contains no third-party runtime package.
 
 ## Engineering references
 

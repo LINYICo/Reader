@@ -11,7 +11,7 @@ bun run build
 bun run check
 ```
 
-Direct development dependencies use `latest` without a committed lockfile. The tsrs compiler follows its supported beta channel until a stable release is available.
+Direct development dependencies use `latest` without a committed lockfile. Use the official native TypeScript compiler (`typescript@latest`, `tsc`) for both TypeScript projects. Oxlint uses `oxlint-tsgolint@latest` for type-aware linting.
 
 ## Architecture
 
@@ -61,20 +61,19 @@ Use the [Safari MCP server](https://webkit.org/blog/18136/introducing-the-safari
 
 ## Release
 
-Synchronize package and manifest versions, generated extension, Changelog, Git tag, and release asset. Run all checks on the exact release tree before publishing. Use the corresponding Changelog entry for GitHub Releases and Linear project updates.
+Synchronize package and manifest versions, generated extension, Changelog, Git tag, and release asset. Run all checks on the exact release tree before publishing. Package the tagged extension as `Reader.zip` with `Reader/extension/` inside. Compare the extracted extension with the tagged files before publishing. Use the corresponding Changelog entry for GitHub Releases and Linear project updates.
 
 ## Verification
 
-The source baseline for this project is [Reader-old v1.0.0](https://github.com/LINYICo/Reader-old/releases/tag/v1.0.0). Its [release workflow](https://github.com/LINYICo/Reader-old/actions/runs/47068352262) passed all 71 tests and verified the build, types, lint, formatting, runtime bytes, and release archive.
+The [v1.0.0 release](https://github.com/LINYICo/Reader/releases/tag/v1.0.0) passed all 71 tests and verified the build, types, lint, formatting, runtime bytes, and release archive in [macOS CI](https://github.com/LINYICo/Reader/actions/runs/47074860136).
 
 - Build ID: `9ca941553658149b7f4acd2098ae6105ab2f5b12e903b6874f4c070286e8a81c`.
 - Bun: `1.4.5`.
 - Rolldown: `1.4.0`.
-- tsrs: `7.1.0-beta.tsrs9`.
 - Oxlint: `1.96.0`.
 - Oxfmt: `0.81.0`.
 - jsdom: `31.0.1`.
 - fast-check: `4.11.0`.
 - Type declarations: Bun `1.4.5`, Node `26.6.11`, jsdom `30.0.0`.
 
-The new repository also validates the reorganized release tree in its [initialization workflow](https://github.com/LINYICo/Reader/actions/runs/47074581342). Installed Safari validation remains deferred by the owner; automated tests do not establish live recovery under current WSJ responses.
+The compiler migration requires a new CI result. Installed Safari validation remains deferred by the owner; automated tests do not establish live recovery under current WSJ responses.

@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Improvements
+
+- Adopt the official native TypeScript compiler and retain type-aware Oxlint checks using tsgolint.
+- Package the extension in `Reader.zip` under `Reader/extension/`.
+
 ## 1.0.0 - 2026-12-03
 
 ### Features

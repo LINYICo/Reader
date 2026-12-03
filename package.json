@@ -6,7 +6,7 @@
   "license": "MIT",
   "scripts": {
     "build": "bun run deps:check && bun tools/build.ts",
-    "typecheck": "tsrs --noEmit && tsrs --noEmit -p tsconfig.browser.json",
+    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.browser.json",
     "lint": "bun tools/directives.ts && oxlint --type-aware --disable-nested-config --max-warnings=0 src tools tests",
     "format": "oxfmt --write .",
     "format:check": "oxfmt --check .",
@@ -26,7 +26,8 @@
     "jsdom": "latest",
     "oxfmt": "latest",
     "oxlint": "latest",
+    "oxlint-tsgolint": "latest",
     "rolldown": "latest",
-    "tsrs": "latest"
+    "typescript": "latest"
   }
 }

@@ -6,24 +6,11 @@ import { readdir, realpath } from "node:fs/promises";
 interface PackageMetadata {
   name: string;
   version: string;
-  optionalDependencies?: Record<string, string>;
 }
 
 const stable =
   /^(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)\.(?:0|[1-9]\d*)(?:\+[\w.-]+)?$/u;
-const tsrsRelease = /^\d+\.\d+\.\d+-(?:beta\.)?tsrs[1-9]\d*$/u;
-
-export function isAllowedVersion(
-  name: string,
-  version: string,
-  compiler: PackageMetadata,
-): boolean {
-  if (name === "tsrs" || name.startsWith("@tsrs/")) {
-    if (version !== compiler.version) return false;
-    if (name !== "tsrs" && compiler.optionalDependencies?.[name] !== version)
-      return false;
-    return stable.test(version) || tsrsRelease.test(version);
-  }
+export function isAllowedVersion(version: string): boolean {
   return stable.test(version);
 }
 
@@ -45,16 +32,9 @@ async function checkDependencies(checkLatest: boolean) {
   assert.deepEqual(metadata.dependencies ?? {}, {});
   assert.deepEqual(metadata.optionalDependencies ?? {}, {});
   assert.deepEqual(metadata.peerDependencies ?? {}, {});
-  assert.equal(metadata.devDependencies.tsrs, "latest");
-  assert.equal(metadata.devDependencies.typescript, undefined);
-  assert.equal(metadata.devDependencies["oxlint-tsgolint"], undefined);
+  assert.equal(metadata.devDependencies.typescript, "latest");
+  assert.equal(metadata.devDependencies["oxlint-tsgolint"], "latest");
   const modules = path.join(root, "node_modules");
-  const compiler = await readManifest(path.join(modules, "tsrs"));
-  assert.equal(compiler.name, "tsrs");
-  assert.ok(
-    isAllowedVersion(compiler.name, compiler.version, compiler),
-    `Unsupported tsrs release: ${compiler.version}`,
-  );
   const direct: PackageMetadata[] = [];
   for (const [name, specifier] of Object.entries(metadata.devDependencies)) {
     assert.equal(specifier, "latest", `Use latest for ${name}.`);
@@ -62,11 +42,6 @@ async function checkDependencies(checkLatest: boolean) {
     assert.equal(manifest.name, name);
     direct.push(manifest);
   }
-  assert.equal(
-    await file(path.join(modules, "oxlint-tsgolint", "package.json")).exists(),
-    false,
-    "Remove the previous lint backend and reinstall dependencies.",
-  );
   const visited = new Set<string>();
   for (const name of Object.keys(metadata.devDependencies)) {
     const directory = path.join(modules, name);
@@ -78,7 +53,7 @@ async function checkDependencies(checkLatest: boolean) {
     visited.add(resolved);
     const manifest = await readManifest(resolved);
     assert.ok(
-      isAllowedVersion(manifest.name, manifest.version, compiler),
+      isAllowedVersion(manifest.version),
       `Unsupported dependency ${manifest.name}@${manifest.version}.`,
     );
     await checkModules(path.join(resolved, "node_modules"));
@@ -104,7 +79,7 @@ async function checkDependencies(checkLatest: boolean) {
     }
   }
   await checkModules(modules);
-  console.log(`Dependency policy passed; tsrs ${compiler.version}.`);
+  console.log("Dependency policy passed.");
   if (checkLatest) {
     const results = await Promise.allSettled(
       direct.map(async ({ name, version }) => {
@@ -122,10 +97,7 @@ async function checkDependencies(checkLatest: boolean) {
           "Registry response did not contain a version.",
         );
         assert.ok(
-          isAllowedVersion(name, latest.version, {
-            name,
-            version: latest.version,
-          }),
+          isAllowedVersion(latest.version),
           `Registry latest tag has an unsupported version: ${latest.version}.`,
         );
         return { installed: version, latest: latest.version };
