@@ -65,7 +65,7 @@ Synchronize package and manifest versions, generated extension, Changelog, Git t
 
 ## Verification
 
-The [v1.0.0 release](https://github.com/LINYICo/Reader/releases/tag/v1.0.0) passed all 71 tests and verified the build, types, lint, formatting, runtime bytes, and release archive in [macOS CI](https://github.com/LINYICo/Reader/actions/runs/47074860136).
+The [v1.0.0 release](https://github.com/LINYICo/Reader/releases/tag/v1.0.0) passed all 71 tests in [macOS CI](https://github.com/LINYICo/Reader/actions/runs/47074860136). The [packaging workflow](https://github.com/LINYICo/Reader/actions/runs/47077817148) verified the new archive against the tagged extension.
 
 - Build ID: `9ca941553658149b7f4acd2098ae6105ab2f5b12e903b6874f4c070286e8a81c`.
 - Bun: `1.4.5`.
@@ -76,4 +76,4 @@ The [v1.0.0 release](https://github.com/LINYICo/Reader/releases/tag/v1.0.0) pass
 - fast-check: `4.11.0`.
 - Type declarations: Bun `1.4.5`, Node `26.6.11`, jsdom `30.0.0`.
 
-The compiler migration requires a new CI result. Installed Safari validation remains deferred by the owner; automated tests do not establish live recovery under current WSJ responses.
+The [Linux verification](https://github.com/LINYICo/Reader/actions/runs/47078149259) of the compiler migration passed all 71 tests, with zero lint warnings or errors and the same build ID. It used official TypeScript `7.0.2` and tsgolint `7.0.2009`. The independent macOS CI run for the migration was queued at the time of this record. Installed Safari validation remains deferred by the owner; automated tests do not establish live recovery under current WSJ responses.
