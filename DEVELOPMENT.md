@@ -47,10 +47,12 @@ git archive --format=zip --prefix=Reader/ --output=Reader.zip "$tag" extension/
 unzip -t Reader.zip
 ```
 
-Compare the archive with the tagged extension before uploading. Use the same Changelog entry for the GitHub Release and Linear project update.
+Compare the archive with the tagged extension before uploading. Use the corresponding Changelog entry for the GitHub release notes.
 
 ## Verification
 
 Build `b627ec85196b9acbac5a5a99d4345ca1466ced9fa14e343cfddad2b52ae03622` for `v1.0.2` passed 71 automated tests on macOS 27.2.1 with Bun 1.4.5, TypeScript 7.0.2, Rolldown 1.4.0, Oxlint 1.96.0, tsgolint 7.0.2009, and Oxfmt 0.81.0. Safari 27.2 passed 18 synthetic browser cases, four page-cache cases, and three synthetic workloads.
+
+On 2026-12-06, the same toolchain reproduced the `v1.0.2` build byte for byte. After removing the writing-guidelines test, `bun run check` passed all 70 remaining tests, and `bun run deps:latest` confirmed that all direct development dependencies matched the registry's `latest` tags.
 
 In Safari 27.2, the owner verified live article restoration with `v1.0.1`. Browser checks also confirmed the extension's behavior on preview and unverified articles, and that Safari's page cache preserved reading position and native elements. Applied request-header values and long-session resource use remain unmeasured.

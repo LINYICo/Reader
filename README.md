@@ -19,22 +19,6 @@ Reader is a Safari Web Extension for [WSJ Chinese](https://cn.wsj.com/). It comp
 | Bundling    | Rolldown        | Standalone content script           |
 | Code checks | TypeScript, Oxc | Type checking, lint, and formatting |
 
-## Architecture
-
-```mermaid
-flowchart TB
-  Entry[Safari content script] --> Session[Session and navigation]
-  Session --> Observer[DOM observation and scroll recovery]
-  Session --> Completion[Article completion]
-  Completion --> Inspection[Native article inspection]
-  Inspection --> Sources[Structured page data]
-  Sources --> Validation[Identity and text validation]
-  Validation --> Completion
-  Completion --> Native[Publisher DOM and reading position]
-```
-
-See [development](DEVELOPMENT.md#architecture) for recovery and observation details.
-
 ## Project structure
 
 ```text
@@ -84,6 +68,8 @@ If diagnostics are missing, check installation, permissions, build ID, and a fre
 ## Development
 
 Follow the [development setup](DEVELOPMENT.md#setup) to build from source, then select the repository's `extension/` folder in Safari. Run `bun run check` locally after changes.
+
+See the [architecture notes](DEVELOPMENT.md#architecture) for observation and scroll recovery details.
 
 ## License
 

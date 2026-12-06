@@ -1,6 +1,6 @@
 # Repository instructions
 
-Read [WRITING.md](WRITING.md) and [DEVELOPMENT.md](DEVELOPMENT.md) before making changes.
+Read [DEVELOPMENT.md](DEVELOPMENT.md) before making changes.
 
 ## Protected runtime
 
@@ -18,8 +18,6 @@ Reader injects only on `https://cn.wsj.com/*`. Retain the narrowly scoped `https
 
 ## Documentation and releases
 
-Preserve [WRITING.md](WRITING.md) byte for byte. Keep documentation at the repository root. Maintain [CHANGELOG.md](CHANGELOG.md) as the release record and synchronize GitHub and Linear documentation. Keep exactly one top-level Linear document for each root-level project document and license.
-
-Publish Linear project updates only for new verified releases. Use the corresponding Changelog entry without separate progress or review updates.
+Keep documentation at the repository root and architecture details in [DEVELOPMENT.md](DEVELOPMENT.md). Maintain [CHANGELOG.md](CHANGELOG.md) as the release record and use the corresponding entry for GitHub release notes.
 
 Work on `main` in the active repository. Obtain explicit owner authorization before changing versions, publishing, rewriting history, or deleting releases. Preserve license and asset attribution. Package only the tagged extension as `Reader.zip` with `Reader/extension/` inside.

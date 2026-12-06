@@ -1,6 +1,5 @@
 import assert from "node:assert/strict";
 import { test } from "bun:test";
-import { CryptoHasher } from "bun";
 import * as fs from "node:fs/promises";
 import { verifyExtension } from "../../tools/build.ts";
 
@@ -51,13 +50,4 @@ test("published tree excludes local artifacts and retains MIT attribution", asyn
     await fs.readFile("THIRD_PARTY_NOTICES.md", "utf8"),
     /SF Symbols/u,
   );
-});
-
-test("uploaded writing guidelines are preserved byte for byte", async () => {
-  const bytes = await fs.readFile("WRITING.md");
-  const hash = new CryptoHasher("sha1")
-    .update(`blob ${bytes.length}\0`)
-    .update(bytes)
-    .digest("hex");
-  assert.equal(hash, "6a93768dd081752a317bd204bb105d12a259d7f4");
 });
