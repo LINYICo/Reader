@@ -1,75 +1,54 @@
 # Reader
 
-Reader is a Safari Web Extension for [WSJ Chinese](https://cn.wsj.com/). It completes missing article text from verified structured page data while preserving the publisher's original elements and reading position.
+Reader is a Safari Web Extension for [WSJ Chinese](https://cn.wsj.com/) that restores verified missing article text from structured data already present in the page while preserving the original reading experience.
 
 ## Features
 
-- Complete eligible articles using text already present in the current document.
-- Preserve articles when identity, completeness, or native text cannot be verified.
-- Retract owned additions when reconciliation or navigation invalidates them.
-- Restore scrolling when a hidden WSJ consent container leaves the page locked.
-
-## Tech stack
-
-| Category    | Technology      | Details                             |
-| ----------- | --------------- | ----------------------------------- |
-| Platform    | Safari, WebKit  | Safari Web Extension                |
-| Language    | TypeScript      | Strict browser and tooling code     |
-| Development | Bun             | Dependencies, scripts, and tests    |
-| Bundling    | Rolldown        | Standalone content script           |
-| Code checks | TypeScript, Oxc | Type checking, lint, and formatting |
-
-## Project structure
-
-```text
-├── extension/   Installable Safari extension
-├── src/         Protected browser runtime
-├── tests/       Runtime and artifact tests
-└── tools/       Build and browser fixtures
-```
+- Complete eligible articles using verified structured text from the current document.
+- Leave native content unchanged when article identity, completeness, or paragraph alignment cannot be verified.
+- Preserve native article elements, controls, media, and reading position.
+- Retract Reader-owned changes when page reconciliation or navigation invalidates them.
+- Restore scrolling when hidden consent containers leave the document locked.
+- Use a standalone Manifest V3 extension with no third-party runtime dependencies or background worker.
 
 ## Requirements
 
-- Safari 27 or later on macOS.
-- Stable Bun and Git for development.
+- Safari 27.0 or later on macOS.
+- Stable [Bun](https://bun.com/) and [Git](https://git-scm.com/) for development only.
 
-## Installation
+## Quick Start
 
-1. Download [Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip) and unzip it. The extension folder is `Reader/extension/`.
-2. In **Safari > Settings > Advanced**, enable **Show features for web developers** if the **Developer** tab is hidden.
-3. In **Developer**, choose **Add Temporary Extension…** and select `Reader/extension/`. Complete Safari's unsigned-extension prompt if it appears.
-4. In **Extensions**, enable Reader and grant access to `cn.wsj.com` and `www.wsj.com`. Reopen the article after granting access.
+1. **Download** [Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip) and unzip it.
+2. **Install:** Enable **Show features for web developers** in Safari Settings > Advanced. In the Developer tab, choose **Add Temporary Extension…** and select `Reader/extension/`.
+3. **Enable:** In Safari Settings > Extensions, enable Reader and allow access to `cn.wsj.com` and `www.wsj.com`.
+4. **Read:** Open or reload an article on [WSJ Chinese](https://cn.wsj.com/). Reader works automatically.
 
-Safari removes temporary extensions after 24 hours or when you quit. Repeat the installation when needed. See [Apple's installation guide](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension).
-
-## Usage
-
-Open an eligible article on WSJ Chinese. Reader automatically verifies the available data and native text before adding missing content. A complete native article may need no additions.
-
-Inspect diagnostic fields in Safari Web Inspector:
-
-```js
-({
-  build: document.documentElement.dataset.readerBuild,
-  status: document.documentElement.dataset.readerStatus,
-  reason: document.documentElement.dataset.readerReason,
-});
-```
-
-- `enhanced`: Verified missing text was inserted.
-- `native`: Verified text is already present.
-- `preserved`: Completion could not be safely verified.
-- `ignored`: The route is outside article scope.
-- `unsupported`: A required browser API is unavailable.
-- `error`: Processing failed; inspect the Reader console message.
-
-If diagnostics are missing, check installation, permissions, build ID, and a fresh navigation.
+> [!IMPORTANT]
+> Temporary extensions are removed after 24 hours or when Safari quits. Reinstall Reader when needed.
 
 ## Development
 
-Follow the [development setup](DEVELOPMENT.md#setup) to build from source, then select the repository's `extension/` folder in Safari. Run `bun run check` locally after changes.
+Reader uses TypeScript, Bun, Rolldown, Oxlint, tsgolint, and Oxfmt. The browser runtime is bundled as a standalone content script without third-party runtime packages.
 
-See the [architecture notes](DEVELOPMENT.md#architecture) for observation and scroll recovery details.
+```bash
+git clone https://github.com/LINYICo/Reader.git
+cd Reader
+bun install --no-save
+bun run deps:latest
+bun run build
+bun run check
+```
+
+Load the generated `extension/` directory in Safari by following the Quick Start instructions above.
+
+```text
+extension/  Installable Safari extension
+src/        Browser runtime and styles
+tests/      Runtime and artifact tests
+tools/      Build, verification, and browser fixtures
+```
+
+`bun run check` verifies installed dependencies, types, lint, formatting, runtime behavior, protected sources, and generated artifacts locally. `bun run deps:latest` checks installed development dependency versions against the npm registry.
 
 ## License
 
