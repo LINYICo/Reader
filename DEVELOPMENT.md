@@ -2,7 +2,7 @@
 
 ## Setup
 
-Use stable [Bun](https://bun.com/docs/installation) and Git. Browser validation requires Safari 27 or later on macOS.
+Use stable [Bun](https://bun.com/docs/installation) 1.4.4 or later and Git. Browser validation requires Safari 27 or later on macOS.
 
 ```sh
 bun install --no-save
@@ -11,7 +11,7 @@ bun run build
 bun run check
 ```
 
-Direct development dependencies use `latest` without a committed lockfile. The project uses the native TypeScript compiler (`tsc`) and tsgolint for type-aware Oxlint checks.
+Direct development dependencies use `latest` without a committed lockfile. The project uses Bun's native type checker and formatter, and tsgolint for type-aware Oxlint checks. Rolldown retains the explicit Safari 27 compilation target.
 
 ## Architecture
 
@@ -24,6 +24,8 @@ Reader verifies the canonical URL, headline, explicit completeness, and native p
 - `bun run build` generates `extension/` from the installed toolchain.
 - `bun run check` runs offline after installation. It validates installed dependencies, types, lint, formatting, runtime behavior, and protected-source hashes. Artifact tests rebuild in memory and compare the result with `extension/`.
 - `bun run deps:latest` contacts npm to compare installed direct development dependencies with their stable `latest` versions. Run it after dependency installation or updates and before publishing. Review any regenerated files after toolchain updates.
+
+The GitHub Actions `Reader checks` workflow runs the same dependency and quality checks on pushes to `main` and on manual dispatch.
 
 ## Testing
 

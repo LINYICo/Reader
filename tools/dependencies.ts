@@ -23,6 +23,7 @@ async function readManifest(directory: string): Promise<PackageMetadata> {
 async function checkDependencies(checkLatest: boolean) {
   const root = path.resolve(import.meta.dir, "..");
   assert.match(Bun.version, stable, "Use a stable Bun release.");
+  assert.ok(Bun.semver.satisfies(Bun.version, ">=1.4.4"), "Use Bun 1.4.4 or later.");
   const metadata = (await file(path.join(root, "package.json")).json()) as {
     dependencies?: Record<string, string>;
     optionalDependencies?: Record<string, string>;
@@ -32,7 +33,8 @@ async function checkDependencies(checkLatest: boolean) {
   assert.deepEqual(metadata.dependencies ?? {}, {});
   assert.deepEqual(metadata.optionalDependencies ?? {}, {});
   assert.deepEqual(metadata.peerDependencies ?? {}, {});
-  assert.equal(metadata.devDependencies.typescript, "latest");
+  assert.equal(metadata.devDependencies.typescript, undefined);
+  assert.equal(metadata.devDependencies.oxfmt, undefined);
   assert.equal(metadata.devDependencies["oxlint-tsgolint"], "latest");
   const modules = path.join(root, "node_modules");
   const visited = new Map<string, PackageMetadata>();

@@ -10,7 +10,7 @@ Reader injects only on `https://cn.wsj.com/*`. Retain the narrowly scoped `https
 
 ## Development
 
-- Use stable Bun, Rolldown, TypeScript, Oxlint, and Oxfmt. Declare direct development dependencies as `latest` and do not commit lockfiles.
+- Use stable Bun (1.4.4 or later), Rolldown, Oxlint, and tsgolint. Use native Bun type checking and formatting. Declare direct development dependencies as `latest` and do not commit lockfiles.
 - Keep the browser bundle free of third-party packages. Do not add code comments or inline quality-rule suppressions.
 - Run dependency, type, lint, formatting, regression, and generated-artifact checks locally before publishing. Verify the release artifacts without rewriting them.
 - Record actual toolchain versions, build ID, and verification results in [DEVELOPMENT.md](DEVELOPMENT.md).

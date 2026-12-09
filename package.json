@@ -6,10 +6,10 @@
   "license": "MIT",
   "scripts": {
     "build": "bun run deps:check && bun tools/build.ts",
-    "typecheck": "tsc --noEmit && tsc --noEmit -p tsconfig.browser.json",
+    "typecheck": "bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.browser.json",
     "lint": "bun tools/directives.ts && oxlint --type-aware --disable-nested-config --max-warnings=0 src tools tests",
-    "format": "oxfmt --write .",
-    "format:check": "oxfmt --check .",
+    "format": "bun fmt .",
+    "format:check": "bun fmt --check .",
     "test:runtime": "bun test --isolate --timeout 10000 ./tests/*.test.ts",
     "test": "bun test --isolate --timeout 10000 ./tests",
     "check": "bun run deps:check && bun run typecheck && bun run lint && bun run format:check && bun run test",
@@ -24,10 +24,8 @@
     "@types/node": "latest",
     "fast-check": "latest",
     "jsdom": "latest",
-    "oxfmt": "latest",
     "oxlint": "latest",
     "oxlint-tsgolint": "latest",
-    "rolldown": "latest",
-    "typescript": "latest"
+    "rolldown": "latest"
   }
 }
