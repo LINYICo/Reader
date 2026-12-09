@@ -22,17 +22,4 @@ jobs:
       - run: bun --version
       - run: bun install --no-save
       - run: bun run deps:latest
-      - name: Probe native lint availability
-        run: |
-          probe="$(mktemp -d)"
-          (cd "$probe" && bun lint --help) || echo "Native lint unavailable; retaining Oxlint."
-      - run: bun run typecheck
-      - run: bun run lint
-      - name: Check formatting
-        run: |
-          if ! bun run format:check; then
-            bun run format
-            git diff --binary
-            exit 1
-          fi
-      - run: bun run test
+      - run: bun run check

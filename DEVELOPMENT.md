@@ -11,7 +11,7 @@ bun run build
 bun run check
 ```
 
-Direct development dependencies use `latest` without a committed lockfile. The project uses Bun's native type checker and formatter, and tsgolint for type-aware Oxlint checks. Rolldown retains the explicit Safari 27 compilation target.
+Direct development dependencies use `latest` without a committed lockfile. The project uses Bun's native type checker and formatter, and tsgolint for type-aware Oxlint checks. Rolldown retains the explicit Safari 27 compilation target. Bun 1.4.5 does not provide a native `lint` command, so Oxlint and tsgolint remain installed.
 
 ## Architecture
 

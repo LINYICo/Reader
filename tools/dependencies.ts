@@ -23,7 +23,10 @@ async function readManifest(directory: string): Promise<PackageMetadata> {
 async function checkDependencies(checkLatest: boolean) {
   const root = path.resolve(import.meta.dir, "..");
   assert.match(Bun.version, stable, "Use a stable Bun release.");
-  assert.ok(Bun.semver.satisfies(Bun.version, ">=1.4.4"), "Use Bun 1.4.4 or later.");
+  assert.ok(
+    Bun.semver.satisfies(Bun.version, ">=1.4.4"),
+    "Use Bun 1.4.4 or later.",
+  );
   const metadata = (await file(path.join(root, "package.json")).json()) as {
     dependencies?: Record<string, string>;
     optionalDependencies?: Record<string, string>;
