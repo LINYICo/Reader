@@ -1,37 +1,15 @@
-import { rolldown, VERSION as rolldownVersion } from "rolldown";
 import { CryptoHasher, file as bunFile, write } from "bun";
-import { realpathSync } from "node:fs";
+import { readFileSync, realpathSync } from "node:fs";
 import * as fs from "node:fs/promises";
 import * as path from "node:path";
 import assert from "node:assert/strict";
 import { articleDeliveryMatches, articleRules } from "../src/network.ts";
 import { siteMatches, wsjMatch } from "../src/sites.ts";
-import type { RolldownOutput } from "rolldown";
 
 export const root = path.resolve(import.meta.dir, "..");
-const browserTarget = "safari27";
 
 async function readBytes(file: string) {
   return Buffer.from(await bunFile(file).arrayBuffer());
-}
-
-export function assertStandaloneOutput(
-  output: RolldownOutput["output"],
-  filename: string,
-  sourcemap: boolean,
-) {
-  assert.deepEqual(
-    output.map((file) => file.fileName).sort(),
-    sourcemap ? [filename, `${filename}.map`] : [filename],
-    `Expected one standalone browser script at ${filename}`,
-  );
-  const [entry] = output;
-  assert.ok(entry.type === "chunk" && entry.isEntry);
-  assert.equal(entry.fileName, filename);
-  assert.deepEqual(entry.imports, []);
-  assert.deepEqual(entry.dynamicImports, []);
-  assert.deepEqual(entry.exports, []);
-  return entry;
 }
 
 export async function bundleBrowserScripts(
@@ -44,69 +22,77 @@ export async function bundleBrowserScripts(
   const bundles = await Promise.all(
     Object.entries(entries).map(async ([name, input]) => {
       const filename = `${name}.js`;
-      const checkedModules = new Set<string>();
-      const assertProjectModule = (id: string) => {
-        if (checkedModules.has(id)) return;
-        const message = `Browser bundles must contain only project source: ${id}`;
-        assert.ok(path.isAbsolute(id), message);
-        const relative = path.relative(resolvedRoot, realpathSync(id));
+      const { outputs, metafile, logs } = await Bun.build({
+        root: cwd,
+        entrypoints: [path.resolve(cwd, input)],
+        naming: filename,
+        target: "browser",
+        packages: "external",
+        format: "iife",
+        metafile: true,
+        sourcemap: buildId ? "linked" : "none",
+        define: buildId ? { __READER_BUILD__: JSON.stringify(buildId) } : {},
+      });
+      assert.deepEqual(logs, []);
+      assert.ok(metafile);
+      for (const [id, module] of Object.entries(metafile.inputs)) {
+        const relative = path.relative(
+          resolvedRoot,
+          realpathSync(path.resolve(cwd, id)),
+        );
         const segments = relative.split(path.sep);
         assert.ok(
           !segments.includes("node_modules") &&
             (segments[0] === "src" ||
               (input.startsWith("tools/") && segments[0] === "tools")) &&
             segments.length > 1,
-          message,
+          `Browser bundles must contain only project source: ${id}`,
         );
-        checkedModules.add(id);
-      };
-      const bundle = await rolldown({
-        cwd,
-        input,
-        platform: "browser",
-        experimental: { attachDebugInfo: "none" },
-        transform: {
-          target: browserTarget,
-          define: buildId ? { __READER_BUILD__: JSON.stringify(buildId) } : {},
-        },
-        onLog(level, log, handle) {
-          handle(level === "warn" ? "error" : level, log);
-        },
-        plugins: [
-          {
-            name: "reader-project-modules",
-            moduleParsed({ id }) {
-              assertProjectModule(id);
-            },
-          },
-        ],
-      });
-      try {
-        const { output } = await bundle.generate({
-          file: path.join(cwd, directory, filename),
-          format: "iife",
-          comments: { legal: true, annotation: false, jsdoc: false },
-          sourcemap: buildId !== undefined,
-        });
-        const entry = assertStandaloneOutput(
-          output,
-          filename,
-          buildId !== undefined,
-        );
-        for (const id of entry.moduleIds) assertProjectModule(id);
-        return output.map((file) => {
-          const contents = file.type === "chunk" ? file.code : file.source;
-          return {
-            path: path.join(cwd, directory, file.fileName),
-            contents:
-              typeof contents === "string"
-                ? Buffer.from(contents, "utf8")
-                : Buffer.from(contents),
-          };
-        });
-      } finally {
-        await bundle.close();
+        assert.ok(module.imports.every((item) => !item.external));
       }
+      const entry = metafile.outputs[`./${filename}`];
+      assert.ok(entry);
+      assert.equal(entry.entryPoint, input);
+      assert.deepEqual(entry.imports, []);
+      assert.deepEqual(entry.exports, []);
+      assert.deepEqual(
+        outputs.map((file) => file.path),
+        buildId ? [`./${filename}`, `./${filename}.map`] : [`./${filename}`],
+      );
+      return Promise.all(
+        outputs.map(async (file) => {
+          const outputPath = path.join(cwd, directory, file.path);
+          if (file.kind === "sourcemap") {
+            const map = (await file.json()) as {
+              version: number;
+              mappings: string;
+              sources: string[];
+              sourcesContent: string[];
+            };
+            assert.equal(map.version, 3);
+            assert.ok(map.mappings.length > 0 && map.sources.length > 0);
+            assert.equal(map.sources.length, map.sourcesContent.length);
+            map.sources = map.sources.map((source, index) => {
+              assert.ok(Object.hasOwn(metafile.inputs, source));
+              const absolute = path.resolve(cwd, source);
+              assert.equal(
+                map.sourcesContent[index],
+                readFileSync(absolute, "utf8"),
+              );
+              return path.relative(path.dirname(outputPath), absolute);
+            });
+            return {
+              path: outputPath,
+              contents: Buffer.from(JSON.stringify(map)),
+            };
+          }
+          assert.equal(file.kind, "entry-point");
+          return {
+            path: outputPath,
+            contents: Buffer.from(await file.arrayBuffer()),
+          };
+        }),
+      );
     }),
   );
   return bundles.flat();
@@ -215,9 +201,6 @@ async function compile() {
     "yarn.lock",
   ])
     await assert.rejects(fs.access(path.join(root, file)), { code: "ENOENT" });
-  const formatConfigText = await bunFile(
-    path.join(root, ".oxfmtrc.json"),
-  ).text();
   const ruleBytes = await readBytes(
     path.join(root, "extension/rules/article.json"),
   );
@@ -225,9 +208,8 @@ async function compile() {
   assert.deepEqual(rules, articleRules);
   const hash = new CryptoHasher("sha256")
     .update(manifestText)
-    .update(ruleBytes)
-    .update(formatConfigText);
-  hash.update(rolldownVersion).update(await readBytes(import.meta.path));
+    .update(ruleBytes);
+  hash.update(Bun.version).update(await readBytes(import.meta.path));
   hash.update(await readBytes(path.join(root, "tsconfig.json")));
   for (const image of images) hash.update(image);
   const sourceDirectory = path.join(root, "src");
@@ -242,10 +224,6 @@ async function compile() {
     "extension",
     buildId,
   );
-  outputs.push({
-    path: path.join(root, "extension/rules/article.json"),
-    contents: ruleBytes,
-  });
   outputs.push({
     path: path.join(extensionDirectory, "wsj.css"),
     contents: await readBytes(path.join(root, "src/wsj.css")),
@@ -274,7 +252,7 @@ export async function verifyExtension() {
     const checkedIn = await readBytes(file);
     assert.ok(
       checkedIn.equals(contents),
-      `Stale generated artifact ${relative}. Run bun run build and review the diff.`,
+      `Stale generated artifact ${relative}. Run .bun/bin/bun run build and review the diff.`,
     );
   }
   await verifyInventory();
@@ -283,7 +261,6 @@ export async function verifyExtension() {
 
 if (import.meta.main) {
   const { version, buildId, outputs } = await compile();
-  await fs.mkdir(path.join(extensionDirectory, "rules"), { recursive: true });
   for (const { path: file, contents } of outputs) await write(file, contents);
   await verifyInventory();
   console.log(`Built Reader ${version}; ${buildId}`);

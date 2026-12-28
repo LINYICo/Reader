@@ -24,8 +24,8 @@ async function checkDependencies(checkLatest: boolean) {
   const root = path.resolve(import.meta.dir, "..");
   assert.match(Bun.version, stable, "Use a stable Bun release.");
   assert.ok(
-    Bun.semver.satisfies(Bun.version, ">=1.4.4"),
-    "Use Bun 1.4.4 or later.",
+    Bun.semver.satisfies(Bun.version, ">=1.5.0"),
+    "Use Bun 1.5.0 or later.",
   );
   const metadata = (await file(path.join(root, "package.json")).json()) as {
     dependencies?: Record<string, string>;
@@ -38,7 +38,10 @@ async function checkDependencies(checkLatest: boolean) {
   assert.deepEqual(metadata.peerDependencies ?? {}, {});
   assert.equal(metadata.devDependencies.typescript, undefined);
   assert.equal(metadata.devDependencies.oxfmt, undefined);
-  assert.equal(metadata.devDependencies["oxlint-tsgolint"], "latest");
+  assert.equal(
+    await realpath(process.execPath),
+    await realpath(path.join(root, ".bun/bin/bun")),
+  );
   const modules = path.join(root, "node_modules");
   const visited = new Map<string, PackageMetadata>();
   const direct: PackageMetadata[] = [];

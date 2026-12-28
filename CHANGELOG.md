@@ -1,6 +1,11 @@
 # Changelog
 
-## Unreleased
+## 1.0.3 - 2026-12-28
+
+- Verified article completion, scrolling, navigation, and page-cache restoration with synthetic fixtures in Safari 27.3. Safari 27.0 remains the minimum version.
+- Switched to the official project-local Bun installer and native Bun bundling, linting, type checking, and formatting. Reduced direct development dependencies from eight to four.
+- Added source map checks and blocked external package imports in browser bundles. Updated property tests for fast-check 5.
+- Removed the GitHub Actions workflow and documented local release checks. Updated the Safari installation and permission instructions.
 
 ## 1.0.2 - 2026-12-03
 

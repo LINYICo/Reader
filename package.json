@@ -1,13 +1,13 @@
 {
   "name": "reader",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "private": true,
   "type": "module",
   "license": "MIT",
   "scripts": {
     "build": "bun run deps:check && bun tools/build.ts",
     "typecheck": "bun check --no-script -p tsconfig.json && bun check --no-script -p tsconfig.browser.json",
-    "lint": "bun tools/directives.ts && oxlint --type-aware --disable-nested-config --max-warnings=0 src tools tests",
+    "lint": "bun tools/directives.ts && bun lint --no-script --type-aware --disable-nested-config --no-inline-config --max-warnings=0 src tools tests",
     "format": "bun fmt .",
     "format:check": "bun fmt --check .",
     "test:runtime": "bun test --isolate --timeout 10000 ./tests/*.test.ts",
@@ -21,11 +21,7 @@
   "devDependencies": {
     "@types/bun": "latest",
     "@types/jsdom": "latest",
-    "@types/node": "latest",
     "fast-check": "latest",
-    "jsdom": "latest",
-    "oxlint": "latest",
-    "oxlint-tsgolint": "latest",
-    "rolldown": "latest"
+    "jsdom": "latest"
   }
 }

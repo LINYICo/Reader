@@ -1,55 +1,26 @@
 # Reader
 
-Reader is a Safari Web Extension for [WSJ Chinese](https://cn.wsj.com/) that restores verified missing article text from structured data already present in the page while preserving the original reading experience.
+Reader is a Safari Web Extension for [WSJ Chinese](https://cn.wsj.com/). It can complete an article when the page already contains a verified copy of the missing text. It preserves the original paragraphs, links, media, controls, and reading position.
 
-## Features
+## Install on macOS
 
-- Complete eligible articles using verified structured text from the current document.
-- Leave native content unchanged when article identity, completeness, or paragraph alignment cannot be verified.
-- Preserve native article elements, controls, media, and reading position.
-- Retract Reader-owned changes when page reconciliation or navigation invalidates them.
-- Restore scrolling when hidden consent containers leave the document locked.
-- Use a standalone Manifest V3 extension with no third-party runtime dependencies or background worker.
+Reader requires Safari 27.0 or later. Release 1.0.3 was tested with Safari 27.3.
 
-## Requirements
+1. [Download Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip) and unzip it.
+2. In Safari, open Settings → Advanced and enable **Show features for web developers**.
+3. In Settings → Developer, choose **Add Temporary Extension…** and select the extracted `Reader/extension/` folder containing `manifest.json`. Authenticate if Safari prompts you.
+4. In Settings → Extensions, enable Reader and grant access to `cn.wsj.com` and `www.wsj.com`. Reload the article.
 
-- Safari 27.0 or later on macOS.
-- Stable [Bun](https://bun.com/) and [Git](https://git-scm.com/) for development only.
+[Safari removes temporary extensions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) after 24 hours or when you quit Safari. Repeat the installation to use Reader again.
 
-## Quick Start
+## What to expect
 
-1. **Download** [Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip) and unzip it.
-2. **Install:** Enable **Show features for web developers** in Safari Settings > Advanced. In the Developer tab, choose **Add Temporary Extension…** and select `Reader/extension/`.
-3. **Enable:** In Safari Settings > Extensions, enable Reader and allow access to `cn.wsj.com` and `www.wsj.com`.
-4. **Read:** Open or reload an article on [WSJ Chinese](https://cn.wsj.com/). Reader works automatically.
-
-> [!IMPORTANT]
-> Temporary extensions are removed after 24 hours or when Safari quits. Reinstall Reader when needed.
+- Reader checks the article address, headline, completeness, and visible text. If those checks fail or sources disagree, it leaves the article as delivered.
+- Reader removes its own additions when the page changes and can restore scrolling when a hidden consent panel leaves the page locked.
+- Scripts and styles run only on `cn.wsj.com`. Static rules set referral headers for article navigation and a specific client request to `www.wsj.com`. Reader has no background worker or settings page.
 
 ## Development
 
-Reader uses TypeScript, Bun, Rolldown, Oxlint, tsgolint, and Oxfmt. The browser runtime is bundled as a standalone content script without third-party runtime packages.
+[Development](DEVELOPMENT.md) covers the project-local Bun installation, local checks, Safari fixtures, and release process. The extension ships without third-party runtime packages.
 
-```bash
-git clone https://github.com/LINYICo/Reader.git
-cd Reader
-bun install --no-save
-bun run deps:latest
-bun run build
-bun run check
-```
-
-Load the generated `extension/` directory in Safari by following the Quick Start instructions above.
-
-```text
-extension/  Installable Safari extension
-src/        Browser runtime and styles
-tests/      Runtime and artifact tests
-tools/      Build, verification, and browser fixtures
-```
-
-`bun run check` verifies installed dependencies, types, lint, formatting, runtime behavior, protected sources, and generated artifacts locally. `bun run deps:latest` checks installed development dependency versions against the npm registry.
-
-## License
-
-[MIT](LICENSE)
+[Changelog](CHANGELOG.md) · [MIT license](LICENSE) · [Third-party notices](THIRD_PARTY_NOTICES.md)

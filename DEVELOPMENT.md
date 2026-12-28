@@ -2,16 +2,19 @@
 
 ## Setup
 
-Use stable [Bun](https://bun.com/docs/installation) 1.4.4 or later and Git. Browser validation requires Safari 27 or later on macOS.
+Run these commands from the repository root with Git, Bash, curl, and unzip available. The [official installer](https://bun.com/docs/installation) places the latest stable Bun in the ignored `.bun/` directory. Rerun the script to upgrade Bun. No global installation or shell profile change is required.
 
 ```sh
-bun install --no-save
-bun run deps:latest
-bun run build
-bun run check
+bash tools/install-bun.sh
+.bun/bin/bun install --no-save
+.bun/bin/bun run deps:latest
+.bun/bin/bun run build
+.bun/bin/bun run check
 ```
 
-Direct development dependencies use `latest` without a committed lockfile. The project uses Bun's native type checker and formatter, and tsgolint for type-aware Oxlint checks. Rolldown retains the explicit Safari 27 compilation target. Bun 1.4.5 does not provide a native `lint` command, so Oxlint and tsgolint remain installed.
+Use stable Bun 1.5.0 or later. To reproduce 1.0.3, use Bun 1.5.0. Direct development dependencies use `latest` without a committed lockfile. Bun reads the existing Oxlint and formatter configurations. The main type check includes Node types supplied by the Bun and jsdom declarations. The browser check excludes ambient package types.
+
+`Bun.build` emits one browser IIFE per entry. The build checks the module graph, rejects external imports, and rebases source map paths relative to the generated script. Bun targets browsers generally, so verify Safari 27 compatibility with the synthetic fixtures after toolchain upgrades. The build ID includes the Bun version.
 
 ## Architecture
 
@@ -21,25 +24,25 @@ Reader verifies the canonical URL, headline, explicit completeness, and native p
 
 ## Local verification
 
-- `bun run build` generates `extension/` from the installed toolchain.
-- `bun run check` runs offline after installation. It validates installed dependencies, types, lint, formatting, runtime behavior, and protected-source hashes. Artifact tests rebuild in memory and compare the result with `extension/`.
-- `bun run deps:latest` contacts npm to compare installed direct development dependencies with their stable `latest` versions. Run it after dependency installation or updates and before publishing. Review any regenerated files after toolchain updates.
+- `.bun/bin/bun run build` generates `extension/` from the installed toolchain.
+- `.bun/bin/bun run check` runs offline after installation. It validates installed dependencies, types, lint, formatting, runtime behavior, and protected-source hashes. Artifact tests rebuild in memory and compare the result with `extension/`.
+- `.bun/bin/bun run deps:latest` contacts npm to compare installed direct development dependencies with their stable `latest` versions. Run it after dependency installation or updates and before publishing. Review any regenerated files after toolchain updates.
 
-The GitHub Actions `Reader checks` workflow runs the same dependency and quality checks on pushes to `main` and on manual dispatch.
+Run all checks locally. A push to `main` does not run validation.
 
-## Testing
+## Safari validation
 
-When authorized, serve synthetic fixtures with `bun run browser:serve:built` and open the loopback URL in Safari. Check `globalThis.readerChecks` for the expected build and suite IDs, all named cases passing once, zero faults, and `state: "passed"`.
+When authorized, serve synthetic fixtures with `.bun/bin/bun run browser:serve:built` and open the loopback URL in Safari. Check `globalThis.readerChecks` for the expected build and suite IDs, all named cases passing once, zero faults, and `state: "passed"`.
 
 For page-cache testing, open `/articles/lifecycle`, confirm `globalThis.readerLifecycle.state === "ready"`, navigate to `/lifecycle-away`, and use Back. Check the lifecycle report. Inspect `globalThis.readerPerformance` at `/performance` for synthetic workload measurements.
 
 For installed-extension acceptance, load the generated extension in Safari and confirm the build ID, host grants, injection scope, and request-rule behavior. With legitimate access, inspect a homepage and at least two ordinary articles. Check native paragraph order, completeness, additions, hydration, navigation, page-cache behavior, scrolling, controls, and media. Stop on HTTP 403, HTTP 429, or human verification. Do not collect credentials or private article text.
 
-Use the [Safari MCP server](https://webkit.org/blog/18136/introducing-the-safari-mcp-server-for-web-developers/) only when authorized. Start it with `/usr/bin/safaridriver --mcp`. Preserve personal tabs and site permissions, and stop owned fixture servers after testing.
+Use a separate Safari WebDriver session for automation. Preserve personal tabs and site permissions. End the session and stop the fixture server after testing.
 
 ## Release
 
-Update the package and manifest versions and the Changelog. Build and run `bun run deps:latest` and `bun run check` before committing and tagging the release.
+Update the package and manifest versions and the Changelog. Build and run `.bun/bin/bun run deps:latest` and `.bun/bin/bun run check` before committing and tagging the release.
 
 Create and verify the local archive from a clean checkout of the release tag.
 
@@ -49,14 +52,12 @@ git archive --format=zip --prefix=Reader/ --output=Reader.zip "$tag" extension/
 unzip -t Reader.zip
 ```
 
-Compare the archive with the tagged extension before uploading. Use the corresponding Changelog entry for the GitHub release notes.
+Compare every archive path and file byte with the tagged extension before uploading. Verify the published asset digest against the local archive. Use the corresponding Changelog entry for the GitHub release notes.
 
-## Verification
+## Verification for 1.0.3
 
-Build `b627ec85196b9acbac5a5a99d4345ca1466ced9fa14e343cfddad2b52ae03622` for `v1.0.2` passed 71 automated tests on macOS 27.2.1 with Bun 1.4.5, TypeScript 7.0.2, Rolldown 1.4.0, Oxlint 1.96.0, tsgolint 7.0.2009, and Oxfmt 0.81.0. Safari 27.2 passed 18 synthetic browser cases, four page-cache cases, and three synthetic workloads.
+On 2026-12-28, macOS 27.3 and Bun 1.5.0 (9749a871a) produced build `9eb41ce8a6c799994f1d76e216b4778b68be0b45c49c043be4cc3129b276d0a7`. A build in a second directory produced identical JavaScript and source map bytes.
 
-On 2026-12-06, the same toolchain reproduced the `v1.0.2` build byte for byte. After removing the writing-guidelines test, `bun run check` passed all 70 remaining tests, and `bun run deps:latest` confirmed that all direct development dependencies matched the registry's `latest` tags.
-
-In Safari 27.2, the owner verified live article restoration with `v1.0.1`. Browser checks also confirmed the extension's behavior on preview and unverified articles, and that Safari's page cache preserved reading position and native elements. Applied request-header values and long-session resource use remain unmeasured.
-
-On 2026-12-09, [GitHub Actions run 3](https://github.com/LINYICo/Reader/actions/runs/48251721346) verified the Bun type-checker and formatter migration on macOS 26.7.2 with Bun 1.4.5, Rolldown 1.4.0, Oxlint 1.97.0, and tsgolint 7.0.2009. All eight direct development dependencies matched their stable `latest` versions. Both type-checking projects passed, lint reported zero warnings and errors across 107 rules, formatting passed, and all 70 automated tests passed. The original build ID `b627ec85196b9acbac5a5a99d4345ca1466ced9fa14e343cfddad2b52ae03622` was reproduced byte for byte and the protected runtime baseline passed. Safari 27 browser acceptance was not repeated.
+- All four direct dependencies matched their stable latest versions. The installed versions were `@types/bun` 1.5.0, `@types/jsdom` 30.0.0, `fast-check` 5.0.1 and `jsdom` 31.3.0.
+- Both type checks, 107 native lint rules, formatting and all 70 tests passed, including the protected baseline and generated artifacts.
+- Safari 27.3 passed 18 synthetic browser cases, four page-cache cases and three synthetic workloads. The browser suite reported zero faults. Installed-extension behavior on live pages and applied request headers were not measured in this run.

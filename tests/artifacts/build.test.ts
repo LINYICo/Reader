@@ -21,6 +21,7 @@ test("published tree excludes local artifacts and retains MIT attribution", asyn
       "ls-files",
       "--",
       "node_modules",
+      ".bun",
       ".build",
       ".env",
       ".env.*",

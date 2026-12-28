@@ -1,8 +1,7 @@
 import assert from "node:assert/strict";
 import { test } from "bun:test";
-import fc from "fast-check";
+import * as fc from "fast-check";
 import { decide, normalize } from "../src/model.ts";
-import { createCompletion } from "../src/page.ts";
 import { page, href, source } from "./fixtures.ts";
 
 const words = fc.array(
@@ -26,8 +25,8 @@ const paragraphs = fc
     ),
   );
 
-test("generated native prefixes append exactly their verified suffix and reject divergence", () => {
-  fc.assert(
+test("generated native prefixes append exactly their verified suffix and reject divergence", async () => {
+  await fc.assert(
     fc.property(paragraphs, fc.nat(), (body, value) => {
       const count = (value % (body.length - 1)) + 1;
       const candidate = { headline: "Article title", paragraphs: body };
@@ -48,16 +47,15 @@ test("generated native prefixes append exactly their verified suffix and reject 
   );
 });
 
-test("generated bodies reconcile idempotently and rollback preserves publisher-adopted additions", () => {
-  fc.assert(
+test("generated bodies reconcile idempotently and rollback preserves publisher-adopted additions", async () => {
+  await fc.assert(
     fc.property(paragraphs, fc.integer({ min: 1, max: 4 }), (body, repeats) => {
-      const { dom, document, script } = page();
+      const { dom, document, script, completion } = page();
       try {
         const anchor = document.querySelector("p");
         assert.ok(anchor);
         anchor.textContent = body[0] ?? "";
         script.textContent = JSON.stringify(source(body.join("\n")));
-        const completion = createCompletion(document);
         const signal = new AbortController().signal;
         for (let index = 0; index < repeats; index++) {
           assert.equal(completion.reconcile(href, signal).status, "enhanced");

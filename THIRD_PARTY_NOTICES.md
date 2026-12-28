@@ -8,7 +8,7 @@ The seven PNG icons render `flame.fill` from Apple's [SF Symbols](https://develo
 
 ## Development tools
 
-Bun, Rolldown, TypeScript, Oxlint, tsgolint, Oxfmt, jsdom, fast-check, and their type declarations are development and testing dependencies. Their licenses accompany the installed packages. The browser bundle contains no third-party runtime package.
+Reader uses [Bun](https://bun.com/) for builds and checks. Tests use [jsdom](https://github.com/jsdom/jsdom) for isolated documents and [fast-check](https://fast-check.dev/) for generated inputs. The project also uses `@types/bun` and `@types/jsdom`. These tools and declarations are excluded from the extension archive.
 
 ## Engineering references
 
