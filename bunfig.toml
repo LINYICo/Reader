@@ -13,3 +13,50 @@ save = false
 
 [run]
 bun = true
+
+[fmt]
+printWidth = 80
+sortPackageJson = false
+ignorePatterns = [
+  "src/**",
+  "extension/content.js",
+  "extension/content.js.map",
+  ".build/**",
+]
+
+[lint]
+typeAware = true
+maxWarnings = 0
+
+[lint.categories]
+correctness = "error"
+
+[lint.rules]
+"typescript/no-explicit-any" = "error"
+"typescript/no-unsafe-assignment" = "error"
+"typescript/no-unsafe-call" = "error"
+"typescript/no-unsafe-member-access" = "error"
+"typescript/no-unsafe-return" = "error"
+"typescript/no-unsafe-argument" = "error"
+"typescript/no-floating-promises" = "error"
+"typescript/await-thenable" = "error"
+"typescript/ban-ts-comment" = "error"
+"typescript/unbound-method" = "error"
+eqeqeq = "error"
+no-eval = "error"
+no-new-func = "error"
+no-constant-binary-expression = ["error", { allowLiteralToggle = false }]
+no-empty-pattern = ["error", { allowObjectPatternsAsParameters = false }]
+no-irregular-whitespace = [
+  "error",
+  { skipComments = false, skipTemplates = false, skipJSXText = false, skipRegExps = false },
+]
+no-loss-of-precision = ["error", { ignoreDecimals = false }]
+no-unused-expressions = [
+  "error",
+  { allowShortCircuit = false, allowTernary = false },
+]
+no-unused-vars = [
+  "error",
+  { argsIgnorePattern = "^$", varsIgnorePattern = "^$", caughtErrorsIgnorePattern = "^$", destructuredArrayIgnorePattern = "^$", ignoreRestSiblings = false },
+]

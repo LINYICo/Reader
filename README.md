@@ -36,9 +36,9 @@ The original links, media, controls, and reading position stay in place. Reader 
 <details>
 <summary><strong>Why does Reader need access to two domains?</strong></summary>
 
-| Domain | Access |
-| --- | --- |
-| `cn.wsj.com` | Runs the content script and styles. Sets a referral header on article navigation. |
+| Domain        | Access                                                                                                 |
+| ------------- | ------------------------------------------------------------------------------------------------------ |
+| `cn.wsj.com`  | Runs the content script and styles. Sets a referral header on article navigation.                      |
 | `www.wsj.com` | Sets a referral header on one specific client request from WSJ Chinese. No scripts or styles run here. |
 
 See the [manifest](extension/manifest.json) and [request rules](extension/rules/article.json) for the exact scope.
@@ -47,7 +47,7 @@ See the [manifest](extension/manifest.json) and [request rules](extension/rules/
 
 ## Build from source
 
-Reader uses TypeScript and Bun. The extension ships with zero third-party runtime dependencies.
+Reader uses TypeScript and Bun. [bunfig.toml](bunfig.toml) configures formatting and linting. The extension ships with zero third-party runtime dependencies.
 
 ```sh
 git clone https://github.com/LINYICo/Reader.git

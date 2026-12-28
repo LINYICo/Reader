@@ -12,9 +12,15 @@ bash tools/install-bun.sh
 .bun/bin/bun run check
 ```
 
-Use stable Bun 1.5.0 or later. To reproduce 1.0.3, use Bun 1.5.0. Direct development dependencies use `latest` without a committed lockfile. Bun reads the existing Oxlint and formatter configurations. The main type check includes Node types supplied by the Bun and jsdom declarations. The browser check excludes ambient package types.
+Use stable Bun 1.5.0 or later. To reproduce 1.0.3, use Bun 1.5.0. Direct development dependencies use `latest` without a committed lockfile. The main type check includes Node types supplied by the Bun and jsdom declarations. The browser check excludes ambient package types.
 
 `Bun.build` emits one browser IIFE per entry. The build checks the module graph, rejects external imports, and rebases source map paths relative to the generated script. Bun targets browsers generally, so verify Safari 27 compatibility with the synthetic fixtures after toolchain upgrades. The build ID includes the Bun version.
+
+## Formatting and linting
+
+Keep both configurations in [bunfig.toml](bunfig.toml). The `[fmt]` section sets an 80-column print width, preserves package key order and excludes protected sources, generated JavaScript and maps, and local build output. Run `.bun/bin/bun run format:check` to check formatting or `.bun/bin/bun run format` to apply it.
+
+Run `.bun/bin/bun run lint` for the directive check and native linting. The `[lint]` section enables type-aware rules and sets the warning limit to zero. Explicit rule options keep checks for unused declarations, unsafe expressions, precision loss and irregular whitespace strict. The script disables nested configurations and inline overrides.
 
 ## Architecture
 
@@ -53,6 +59,10 @@ unzip -t Reader.zip
 ```
 
 Compare every archive path and file byte with the tagged extension before uploading. Verify the published asset digest against the local archive. Use the corresponding Changelog entry for the GitHub release notes.
+
+## Configuration migration
+
+With Bun 1.5.0, comparing the resolved configuration for all 40 TypeScript files confirmed that all 107 previous rules still report errors, including the TypeScript equivalents of five core rules. Formatting probes confirmed the exclusions and package key order. Both type checks and all 70 tests passed with the same dependencies and build ID as 1.0.3.
 
 ## Verification for 1.0.3
 

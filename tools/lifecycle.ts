@@ -31,8 +31,7 @@ window.addEventListener("pageshow", (event) => {
   report.shownPersisted = event.persisted;
   if (!event.persisted) {
     const navigation = performance.getEntriesByType("navigation")[0] as
-      | PerformanceNavigationTiming
-      | undefined;
+      PerformanceNavigationTiming | undefined;
     if (navigation?.type === "back_forward") report.state = "failed";
     return;
   }

@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+
+- Consolidated formatting and type-aware lint rules in `bunfig.toml` and removed both legacy configuration files.
+
 ## 1.0.3 - 2026-12-28
 
 - Verified article completion, scrolling, navigation, and page-cache restoration with synthetic fixtures in Safari 27.3. Safari 27.0 remains the minimum version.
