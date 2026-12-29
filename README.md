@@ -30,6 +30,12 @@ In **Extensions**, enable Reader and allow access to `cn.wsj.com` and `www.wsj.c
 > [!NOTE]
 > Safari [removes temporary extensions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) after 24 hours or when you quit Safari. Keep the extracted folder handy to reinstall Reader.
 
+## Feature
+
+- Restores missing paragraphs in WSJ Chinese articles from text already in the page.
+- Preserves links, media, controls, and reading position; reverts edits on page changes and restores locked scrolling.
+- Injects only on `cn.wsj.com`, with no settings page, background worker, or runtime dependencies.
+
 ## Development
 
 Reader is written in TypeScript and built with Bun. Formatting and lint rules live in [bunfig.toml](bunfig.toml). The extension has no third-party runtime dependencies.
