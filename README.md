@@ -19,7 +19,13 @@
 
 Requires **Safari 27 or later on macOS**. Verified on Safari 27.3.
 
-Download and unzip [Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip). Open **Safari → Settings → Advanced** and enable **Show features for web developers**. In **Developer → Add Temporary Extension…**, select the extracted `Reader/extension/` folder containing `manifest.json`, and authenticate if prompted. In **Extensions**, enable Reader, allow access to `cn.wsj.com` and `www.wsj.com`, then reload the article.
+Download and unzip [Reader.zip](https://github.com/LINYICo/Reader/releases/latest/download/Reader.zip).
+
+In **Safari → Settings → Advanced**, enable **Show features for web developers**.
+
+Open **Developer → Add Temporary Extension…** and select the extracted `Reader/extension/` folder containing `manifest.json`. Authenticate if prompted.
+
+In **Extensions**, enable Reader and allow access to `cn.wsj.com` and `www.wsj.com`. Reload the article.
 
 > [!NOTE]
 > Safari [removes temporary extensions](https://developer.apple.com/documentation/safariservices/running-your-safari-web-extension) after 24 hours or when you quit Safari. Keep the extracted folder handy to reinstall Reader.
