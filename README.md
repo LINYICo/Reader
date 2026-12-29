@@ -1,7 +1,7 @@
 <div align="center">
   <img src="extension/images/icon-256.png" width="72" height="72" alt="">
   <h1>Reader</h1>
-  <p>A Safari extension that restores missing paragraphs on <a href="https://cn.wsj.com/">WSJ Chinese</a> using text already in the page.</p>
+  <p>A Safari extension that restores missing paragraphs on <a href="https://cn.wsj.com/">WSJ Chinese</a> from the article text already in the page.</p>
   <p>
     <a href="https://github.com/LINYICo/Reader/releases/latest"><img src="https://img.shields.io/github/v/release/LINYICo/Reader?style=flat-square&color=2563eb" alt="Latest release"></a>
     <img src="https://img.shields.io/badge/Safari-27%2B-2563eb?style=flat-square" alt="Safari 27 or later">
